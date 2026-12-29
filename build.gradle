@@ -1,7 +1,6 @@
 plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT'
     id 'maven-publish'
-    id 'com.modrinth.minotaur' version '2.10.0'
 }
 
 version = project.mod_version
@@ -30,24 +29,4 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
     withSourcesJar()
-}
-
-
-// Modrinth publishing. Create the project on Modrinth first, then set
-// modrinth_project_id in gradle.properties or pass -Pmodrinth_project_id=YOUR_ID.
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    projectId = findProperty("modrinth_project_id") ?: "REPLACE_WITH_YOUR_MODRINTH_PROJECT_ID"
-    versionNumber = project.mod_version
-    versionName = "Auto Lunge ${project.mod_version} for Minecraft ${project.minecraft_version}"
-    versionType = "beta"
-    uploadFile = remapJar
-    gameVersions = [project.minecraft_version]
-    loaders = ["fabric"]
-    changelog = file("CHANGELOG.md").text
-    dependencies {
-        required.project "fabric-api"
-    }
-    // This is a client-side mod; servers do not install it.
-    environment = "client_only"
 }

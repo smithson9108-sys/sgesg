@@ -43,7 +43,7 @@ public final class AutoLungeClient implements ClientModInitializer {
             if (boostTicks > 0) boostTicks--;
 
             while (lungeKey.wasPressed()) {
-                if (lungeCooldown == 0 && !client.player.isFallFlying()) {
+                if (lungeCooldown == 0 && !client.player.isGliding()) {
                     Vec3d look = client.player.getRotationVec(1.0F);
                     Vec3d horizontal = new Vec3d(look.x, 0.0, look.z);
                     if (horizontal.lengthSquared() > 1.0E-6) {
@@ -54,7 +54,6 @@ public final class AutoLungeClient implements ClientModInitializer {
                             Math.max(current.y, LUNGE_VERTICAL),
                             current.z + horizontal.z * LUNGE_HORIZONTAL
                         );
-                        client.player.velocityModified = true;
                         lungeCooldown = LUNGE_COOLDOWN_TICKS;
                     }
                 }
